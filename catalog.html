@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — Лист и Камень</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot">🌿</span>
+        <span>Лист и Камень</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" >Главная</a>
+        <a href="catalog.html" class="active">Каталог</a>
+        <a href="gifts.html" >Подарки</a>
+        <a href="care.html" >Уход</a>
+        <a href="delivery.html" >Доставка</a>
+      </nav>
+      <button id="openCart" class="cart-btn" type="button">Корзина <span id="cartBadge" class="badge">0</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<h1 style="font-size:28px;margin-bottom:14px">Каталог суккулентов</h1>
+<div class="filters" id="filterBar"></div>
+<div id="catalogGrid" class="grid-3"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Лист и Камень — мастерская суккулентов</span>
+      <a href="admin.html" style="opacity:0.45;font-size:12px">Вход</a>
+    </div>
+  </footer>
+
+  <div id="cartDrawer" class="drawer-backdrop">
+    <div class="drawer">
+      <div class="drawer-head" style="display:flex;justify-content:space-between;align-items:center">
+        <strong>Корзина и заявка</strong>
+        <button id="closeCart" class="btn btn-ghost" style="padding:6px 10px" type="button">✕</button>
+      </div>
+      <div id="cartList" class="drawer-items"></div>
+      <div class="drawer-foot form-stack">
+        <input id="ordName" class="field" type="text" placeholder="Ваше имя">
+        <input id="ordContact" class="field" type="text" placeholder="Телефон или @telegram">
+        <input id="ordComment" class="field" type="text" placeholder="Комментарий / город">
+        <div style="display:flex;justify-content:space-between;font-weight:700;padding-top:4px">
+          <span>Итого</span><span id="cartTotal">0 ₽</span>
+        </div>
+        <button id="orderBtn" class="btn btn-primary" style="width:100%" type="button">Отправить заявку</button>
+        <div id="ordStatus" style="display:none;font-size:12px;padding:8px;border-radius:10px;background:#fff;border:1px solid var(--border)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+  <script>
+const st = window.ShopStore.load();
+let active = new URLSearchParams(location.search).get('cat') || 'all';
+function draw() {
+  document.getElementById('filterBar').innerHTML =
+    `<button class="filter-btn ${active==='all'?'active':''}" data-f="all" type="button">Все (${st.products.length})</button>` +
+    st.catalogs.map(c => `<button class="filter-btn ${active===c.id?'active':''}" data-f="${c.id}" type="button">${c.name}</button>`).join('');
+  const list = st.products.filter(p => active === 'all' || p.catalogId === active);
+  document.getElementById('catalogGrid').innerHTML = list.length
+    ? list.map(window.productCard).join('')
+    : '<div class="panel">В этом каталоге пока нет товаров.</div>';
+}
+document.getElementById('filterBar').addEventListener('click', e => {
+  const b = e.target.closest('.filter-btn');
+  if (!b) return;
+  active = b.dataset.f;
+  draw();
+});
+draw();
+</script>
+</body>
+</html>

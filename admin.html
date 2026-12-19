@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админка — Лист и Камень</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot">🌿</span>
+        <span>Лист и Камень</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" >Главная</a>
+        <a href="catalog.html" >Каталог</a>
+        <a href="gifts.html" >Подарки</a>
+        <a href="care.html" >Уход</a>
+        <a href="delivery.html" >Доставка</a>
+      </nav>
+      <button id="openCart" class="cart-btn" type="button">Корзина <span id="cartBadge" class="badge">0</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<div id="authGate" class="panel form-stack" style="max-width:420px;margin:28px auto">
+  <h1 style="font-size:22px">Вход в админку</h1>
+  <p style="font-size:13px;color:var(--muted)">Введите пароль владельца (по умолчанию: <strong>1234</strong>)</p>
+  <input id="loginPass" class="field" type="password" placeholder="Пароль / PIN">
+  <div id="loginErr" style="display:none;color:var(--terra);font-size:12px;font-weight:600"></div>
+  <button id="loginBtn" class="btn btn-primary" type="button">Войти</button>
+</div>
+
+<div id="adminBody" style="display:none">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+  <h1 style="font-size:26px">Админка магазина</h1>
+  <button id="logoutBtn" class="btn btn-danger" type="button">Выйти</button>
+</div>
+
+<div class="grid-2" style="align-items:start">
+  <div class="panel form-stack">
+    <h2 style="font-size:18px">Добавить / изменить товар</h2>
+    <input type="hidden" id="pId">
+    <div><label class="label">Название</label><input id="pName" class="field" placeholder="Эхеверия Лола"></div>
+    <div><label class="label">Цена (₽)</label><input id="pPrice" class="field" type="number" placeholder="550"></div>
+    <div><label class="label">Каталог</label><select id="pCat" class="field"></select></div>
+    <div><label class="label">Размер / подзаголовок</label><input id="pSub" class="field" placeholder="Горшок 7 см"></div>
+    <div><label class="label">Описание</label><textarea id="pDesc" class="field" rows="2"></textarea></div>
+    <div>
+      <label class="label">Фото (встроенное или файл с телефона)</label>
+      <select id="pImg" class="field" style="margin-bottom:6px">
+        <option value="echeveria.jpg">Эхеверия</option>
+        <option value="haworthia.jpg">Хавортия</option>
+        <option value="giftbox.jpg">Подарочный бокс</option>
+        <option value="hero.jpg">Коллекция</option>
+      </select>
+      <input id="pImgFile" type="file" accept="image/*" style="font-size:12px">
+    </div>
+    <button id="savePBtn" class="btn btn-primary" type="button">Сохранить товар</button>
+  </div>
+
+  <div class="form-stack">
+    <div class="panel form-stack">
+      <h2 style="font-size:18px">Новый каталог</h2>
+      <input id="cName" class="field" placeholder="Название каталога (напр. Редкие сорта)">
+      <input id="cDesc" class="field" placeholder="Короткое описание">
+      <button id="addCBtn" class="btn btn-primary" type="button">Создать каталог</button>
+      <div id="catList" class="form-stack" style="margin-top:8px"></div>
+    </div>
+
+    <div class="panel form-stack">
+      <h2 style="font-size:18px">Почта для заявок</h2>
+      <input id="mEmail" class="field" type="email" placeholder="orders@myshop.ru">
+      <select id="mMode" class="field">
+        <option value="formsubmit">Авто-отправка (FormSubmit) + mailto</option>
+        <option value="mailto">Открывать почтовый клиент (mailto:)</option>
+      </select>
+      <button id="saveMailBtn" class="btn btn-primary" type="button">Сохранить почту</button>
+    </div>
+
+    <div class="panel form-stack">
+      <h2 style="font-size:18px">Смена пароля</h2>
+      <input id="oldP" class="field" type="password" placeholder="Текущий пароль">
+      <input id="newP" class="field" type="password" placeholder="Новый пароль (от 4 символов)">
+      <button id="changePBtn" class="btn btn-primary" type="button">Обновить пароль</button>
+    </div>
+
+    <div class="panel form-stack">
+      <h2 style="font-size:18px">Бэкап базы (JSON)</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="expBtn" class="btn btn-ghost" type="button">Скачать JSON</button>
+        <label class="btn btn-ghost" style="cursor:pointer">Загрузить JSON<input id="impInput" type="file" accept=".json" style="display:none"></label>
+        <button id="rstBtn" class="btn btn-danger" type="button">Сбросить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title">Товары в базе</h2>
+<div id="prodList" class="grid-2"></div>
+
+<h2 class="section-title">Входящие заявки</h2>
+<div id="ordList" class="form-stack"></div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Лист и Камень — мастерская суккулентов</span>
+      <a href="admin.html" style="opacity:0.45;font-size:12px">Вход</a>
+    </div>
+  </footer>
+
+  <div id="cartDrawer" class="drawer-backdrop">
+    <div class="drawer">
+      <div class="drawer-head" style="display:flex;justify-content:space-between;align-items:center">
+        <strong>Корзина и заявка</strong>
+        <button id="closeCart" class="btn btn-ghost" style="padding:6px 10px" type="button">✕</button>
+      </div>
+      <div id="cartList" class="drawer-items"></div>
+      <div class="drawer-foot form-stack">
+        <input id="ordName" class="field" type="text" placeholder="Ваше имя">
+        <input id="ordContact" class="field" type="text" placeholder="Телефон или @telegram">
+        <input id="ordComment" class="field" type="text" placeholder="Комментарий / город">
+        <div style="display:flex;justify-content:space-between;font-weight:700;padding-top:4px">
+          <span>Итого</span><span id="cartTotal">0 ₽</span>
+        </div>
+        <button id="orderBtn" class="btn btn-primary" style="width:100%" type="button">Отправить заявку</button>
+        <div id="ordStatus" style="display:none;font-size:12px;padding:8px;border-radius:10px;background:#fff;border:1px solid var(--border)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+  <script>
+let st = window.ShopStore.load();
+let uploadedData = null;
+const SESS = 'lk_acode_admin_ok';
+let fails = 0, lockUntil = 0;
+
+async function ensureHash() {
+  if (!st.settings.passHash) {
+    st.settings.passHash = await window.ShopStore.hashPass('1234');
+    window.ShopStore.save(st);
+  }
+}
+
+function checkGate() {
+  const ok = sessionStorage.getItem(SESS) === '1';
+  document.getElementById('authGate').style.display = ok ? 'none' : 'flex';
+  document.getElementById('adminBody').style.display = ok ? 'block' : 'none';
+  if (ok) renderAdmin();
+}
+
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  const err = document.getElementById('loginErr');
+  if (Date.now() < lockUntil) {
+    err.textContent = 'Подожди ' + Math.ceil((lockUntil - Date.now()) / 1000) + ' сек.';
+    err.style.display = 'block';
+    return;
+  }
+  await ensureHash();
+  const h = await window.ShopStore.hashPass(document.getElementById('loginPass').value);
+  if (h === st.settings.passHash) {
+    fails = 0;
+    err.style.display = 'none';
+    sessionStorage.setItem(SESS, '1');
+    checkGate();
+  } else {
+    fails += 1;
+    if (fails >= 5) { lockUntil = Date.now() + 30000; fails = 0; err.textContent = 'Блокировка на 30 сек.'; }
+    else err.textContent = 'Неверный пароль (попыток осталось: ' + (5 - fails) + ')';
+    err.style.display = 'block';
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  sessionStorage.removeItem(SESS);
+  checkGate();
+  window.showToast('Вы вышли из админки');
+});
+
+document.getElementById('changePBtn').addEventListener('click', async () => {
+  await ensureHash();
+  const oldH = await window.ShopStore.hashPass(document.getElementById('oldP').value);
+  const newVal = document.getElementById('newP').value.trim();
+  if (oldH !== st.settings.passHash) return window.showToast('Текущий пароль неверный');
+  if (newVal.length < 4) return window.showToast('Минимум 4 символа');
+  st.settings.passHash = await window.ShopStore.hashPass(newVal);
+  st.settings.isDefaultPass = false;
+  window.ShopStore.save(st);
+  document.getElementById('oldP').value = '';
+  document.getElementById('newP').value = '';
+  window.showToast('Пароль обновлён');
+});
+
+document.getElementById('pImgFile').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { uploadedData = r.result; window.showToast('Фото загружено'); };
+  r.readAsDataURL(f);
+});
+
+function renderAdmin() {
+  document.getElementById('pCat').innerHTML = st.catalogs.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  document.getElementById('mEmail').value = st.settings.email || '';
+  document.getElementById('mMode').value = st.settings.mailMode || 'formsubmit';
+
+  document.getElementById('catList').innerHTML = st.catalogs.map(c => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg);border-radius:10px;font-size:13px">
+      <span><strong>${c.name}</strong></span>
+      <button class="btn btn-danger" style="padding:4px 10px;font-size:12px" data-del-cat="${c.id}" type="button">Удалить</button>
+    </div>
+  `).join('');
+
+  document.getElementById('prodList').innerHTML = st.products.map(p => `
+    <div class="cart-row">
+      <img src="${p.img}" alt="${p.name}">
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:14px">${p.name}</div>
+        <div style="font-size:12px;color:var(--muted)">${p.price} ₽</div>
+      </div>
+      <button class="btn btn-ghost" style="padding:6px 10px;font-size:12px" data-edit-p="${p.id}" type="button">Изм.</button>
+      <button class="btn btn-danger" style="padding:6px 10px;font-size:12px" data-del-p="${p.id}" type="button">Удалить</button>
+    </div>
+  `).join('');
+
+  document.getElementById('ordList').innerHTML = st.orders.length
+    ? st.orders.map(o => `<div class="panel"><strong>#${o.id} · ${o.name} (${o.contact})</strong> — ${o.total} ₽<div style="font-size:12px;color:var(--muted);margin:4px 0">${o.date}</div><pre style="font-family:inherit;font-size:13px;white-space:pre-wrap">${o.summary}</pre></div>`).join('')
+    : '<div class="panel" style="color:var(--muted);font-size:14px">Заявок пока нет.</div>';
+}
+
+document.getElementById('savePBtn').addEventListener('click', () => {
+  const id = document.getElementById('pId').value;
+  const name = document.getElementById('pName').value.trim();
+  const price = Number(document.getElementById('pPrice').value) || 0;
+  if (!name || !price) return window.showToast('Укажи название и цену');
+  const item = {
+    id: id || ('p-' + Date.now()),
+    name, price,
+    catalogId: document.getElementById('pCat').value,
+    sub: document.getElementById('pSub').value.trim() || 'Горшок 7 см',
+    desc: document.getElementById('pDesc').value.trim(),
+    light: 'Яркий свет',
+    img: uploadedData || document.getElementById('pImg').value
+  };
+  if (id) {
+    const idx = st.products.findIndex(x => x.id === id);
+    if (idx > -1) st.products[idx] = { ...st.products[idx], ...item };
+  } else {
+    st.products.unshift(item);
+  }
+  window.ShopStore.save(st);
+  document.getElementById('pId').value = '';
+  document.getElementById('pName').value = '';
+  document.getElementById('pPrice').value = '';
+  document.getElementById('pDesc').value = '';
+  uploadedData = null;
+  renderAdmin();
+  window.showToast('Товар сохранён');
+});
+
+document.getElementById('addCBtn').addEventListener('click', () => {
+  const name = document.getElementById('cName').value.trim();
+  if (!name) return;
+  st.catalogs.push({ id: 'cat-' + Date.now(), name, desc: document.getElementById('cDesc').value.trim() });
+  window.ShopStore.save(st);
+  document.getElementById('cName').value = '';
+  document.getElementById('cDesc').value = '';
+  renderAdmin();
+  window.showToast('Каталог создан');
+});
+
+document.getElementById('saveMailBtn').addEventListener('click', () => {
+  st.settings.email = document.getElementById('mEmail').value.trim();
+  st.settings.mailMode = document.getElementById('mMode').value;
+  window.ShopStore.save(st);
+  window.showToast('Почта сохранена');
+});
+
+document.getElementById('expBtn').addEventListener('click', () => {
+  const b = new Blob([JSON.stringify(st, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'list_kamen_backup.json'; a.click();
+});
+
+document.getElementById('impInput').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { st = JSON.parse(r.result); window.ShopStore.save(st); renderAdmin(); window.showToast('База загружена'); } catch (err) { window.showToast('Ошибка JSON'); } };
+  r.readAsText(f);
+});
+
+document.getElementById('rstBtn').addEventListener('click', () => { st = window.ShopStore.reset(); renderAdmin(); window.showToast('Сброшено'); });
+
+document.addEventListener('click', e => {
+  const dc = e.target.closest('[data-del-cat]');
+  if (dc && st.catalogs.length > 1) { st.catalogs = st.catalogs.filter(c => c.id !== dc.dataset.delCat); window.ShopStore.save(st); renderAdmin(); }
+  const dp = e.target.closest('[data-del-p]');
+  if (dp) { st.products = st.products.filter(p => p.id !== dp.dataset.delP); window.ShopStore.save(st); renderAdmin(); }
+  const ep = e.target.closest('[data-edit-p]');
+  if (ep) {
+    const p = st.products.find(x => x.id === ep.dataset.editP);
+    if (!p) return;
+    document.getElementById('pId').value = p.id;
+    document.getElementById('pName').value = p.name;
+    document.getElementById('pPrice').value = p.price;
+    document.getElementById('pCat').value = p.catalogId;
+    document.getElementById('pSub').value = p.sub || '';
+    document.getElementById('pDesc').value = p.desc || '';
+    uploadedData = p.img;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+ensureHash().then(checkGate);
+</script>
+</body>
+</html>

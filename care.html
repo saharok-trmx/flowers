@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гид по уходу — Лист и Камень</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot">🌿</span>
+        <span>Лист и Камень</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" >Главная</a>
+        <a href="catalog.html" >Каталог</a>
+        <a href="gifts.html" >Подарки</a>
+        <a href="care.html" class="active">Уход</a>
+        <a href="delivery.html" >Доставка</a>
+      </nav>
+      <button id="openCart" class="cart-btn" type="button">Корзина <span id="cartBadge" class="badge">0</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<h1 style="font-size:28px;margin-bottom:14px">Гид по уходу без занудства</h1>
+<div class="grid-2">
+  <div class="panel"><h3>1. Полив</h3><p style="color:var(--muted);margin-top:6px">Только после полного просыхания грунта: летом раз в 10–14 дней, зимой раз в 3–4 недели.</p></div>
+  <div class="panel"><h3>2. Свет</h3><p style="color:var(--muted);margin-top:6px">Эхевериям нужно яркое солнце, а хавортии спокойно живут на рабочем столе и в полутени.</p></div>
+  <div class="panel"><h3>3. Грунт</h3><p style="color:var(--muted);margin-top:6px">50% грунта для суккулентов + 50% разрыхлителя (перлит, цеолит, мелкий гравий).</p></div>
+  <div class="panel"><h3>4. Если залил</h3><p style="color:var(--muted);margin-top:6px">Достань из горшка, просуши корни 2 дня на салфетке и пересади в сухой минеральный субстрат.</p></div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Лист и Камень — мастерская суккулентов</span>
+      <a href="admin.html" style="opacity:0.45;font-size:12px">Вход</a>
+    </div>
+  </footer>
+
+  <div id="cartDrawer" class="drawer-backdrop">
+    <div class="drawer">
+      <div class="drawer-head" style="display:flex;justify-content:space-between;align-items:center">
+        <strong>Корзина и заявка</strong>
+        <button id="closeCart" class="btn btn-ghost" style="padding:6px 10px" type="button">✕</button>
+      </div>
+      <div id="cartList" class="drawer-items"></div>
+      <div class="drawer-foot form-stack">
+        <input id="ordName" class="field" type="text" placeholder="Ваше имя">
+        <input id="ordContact" class="field" type="text" placeholder="Телефон или @telegram">
+        <input id="ordComment" class="field" type="text" placeholder="Комментарий / город">
+        <div style="display:flex;justify-content:space-between;font-weight:700;padding-top:4px">
+          <span>Итого</span><span id="cartTotal">0 ₽</span>
+        </div>
+        <button id="orderBtn" class="btn btn-primary" style="width:100%" type="button">Отправить заявку</button>
+        <div id="ordStatus" style="display:none;font-size:12px;padding:8px;border-radius:10px;background:#fff;border:1px solid var(--border)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+  
+</body>
+</html>
